@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn Guitar with Abhishek — Authentic guitar chords, live key transpose, auto-scroll, SVG chord diagrams, strumming patterns, and free demo classes." />
+  <title>Learn Guitar with Abhishek | Authentic Guitar Chords</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --bg-elevated: #141922;
+      --bg-card: #181e29;
+      --bg-hover: #1f2736;
+      --border: #273042;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-text: #fbbf24;
+      --success: #22c55e;
+      --success-hover: #16a34a;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1eb958;
+      --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --chord-font-size: 16px;
+      --lyric-font-size: 16px;
+      --header-height: 68px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.11);
+      --accent-text: #b45309;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-height);
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--text-soft);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0e13;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      border-color: var(--whatsapp);
+      color: #052e16;
+      font-weight: 700;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      border-color: var(--whatsapp-dark);
+      color: #052e16;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding-bottom: 100px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.6vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 720px;
+      margin: 0 auto 12px;
+    }
+
+    .hero p {
+      font-size: clamp(14.5px, 2vw, 17px);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    /* Search & Filter Bar */
+    .controls-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 42px 0 42px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-hover);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .difficulty-select {
+      height: 46px;
+      padding: 0 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .difficulty-select:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pills-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--text-soft);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0e13;
+    }
+
+    .results-count {
+      font-size: 13px;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    /* Song Grid */
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .song-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .song-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .song-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .song-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .song-card-artist {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .key-chip {
+      flex-shrink: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .song-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-beginner {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.3);
+      background: rgba(74, 222, 128, 0.08);
+    }
+
+    .badge-intermediate {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .badge-advanced {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.3);
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    [data-theme="light"] .badge-beginner { color: #15803d; }
+    [data-theme="light"] .badge-intermediate { color: #b45309; }
+    [data-theme="light"] .badge-advanced { color: #b91c1c; }
+
+    .song-card-chords {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text-soft);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Home CTA Banner */
+    .home-cta {
+      margin-top: 36px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(37, 211, 102, 0.10));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .home-cta h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .home-cta p {
+      color: var(--text-muted);
+      max-width: 560px;
+      font-size: 14.5px;
+    }
+
+    /* Song Detail View */
+    .song-view {
+      display: none;
+      padding-top: 22px;
+    }
+
+    .song-view.active {
+      display: block;
+    }
+
+    .home-view.hidden {
+      display: none;
+    }
+
+    .song-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .song-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .song-title {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .song-artist {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .song-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .strumming-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .strumming-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+    }
+
+    .strumming-pattern {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .strum-step {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 30px;
+      padding: 5px 6px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .strum-step.down { color: var(--accent-text); }
+    .strum-step.up { color: #38bdf8; }
+    .strum-step.mute { color: #f87171; }
+    [data-theme="light"] .strum-step.up { color: #0284c7; }
+    [data-theme="light"] .strum-step.mute { color: #dc2626; }
+
+    .strum-step small {
+      font-size: 9.5px;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    /* Sticky Toolbar */
+    .song-toolbar {
+      position: sticky;
+      top: calc(var(--header-height) + 8px);
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg-elevated) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      margin-right: 2px;
+    }
+
+    .tool-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .tool-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0e13;
+    }
+
+    .transpose-readout {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+      color: var(--accent-text);
+    }
+
+    .scroll-speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scroll-speed-wrap input[type="range"] {
+      width: 78px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Chord Diagrams Panel */
+    .diagrams-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .diagrams-card.hidden {
+      display: none;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .section-heading span {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .diagrams-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .chord-diagram {
+      width: 98px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .chord-diagram:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .chord-diagram-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 2px;
+    }
+
+    .chord-diagram svg {
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Chord Sheet */
+    .sheet-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+
+    .song-notes {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .song-notes strong {
+      color: var(--accent-text);
+    }
+
+    .sheet-section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin: 22px 0 10px;
+    }
+
+    .sheet-section-title:first-child {
+      margin-top: 0;
+    }
+
+    .sheet-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .sheet-line.empty {
+      height: 14px;
+    }
+
+    .sheet-line.comment {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .token {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-right: 0;
+      vertical-align: bottom;
+    }
+
+    .token-chord {
+      font-family: "JetBrains Mono", monospace;
+      font-size: var(--chord-font-size);
+      font-weight: 700;
+      color: var(--accent-text);
+      line-height: 1.25;
+      padding-right: 6px;
+      cursor: pointer;
+      white-space: pre;
+      min-height: 1.25em;
+    }
+
+    .token-chord:hover {
+      text-decoration: underline;
+    }
+
+    .token-chord.empty-chord {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .token-lyric {
+      font-family: "JetBrains Mono", monospace;
+      font-size: var(--lyric-font-size);
+      color: var(--text);
+      white-space: pre-wrap;
+      line-height: 1.4;
+    }
+
+    .sheet-line.chords-only .token-chord {
+      padding: 4px 10px;
+      margin: 0 8px 6px 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    .sheet-line.chords-only .token-lyric {
+      display: none;
+    }
+
+    /* Video Section */
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #000;
+      margin-top: 10px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      margin-top: 10px;
+      padding: 26px 18px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--bg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Per-Song Conversion Banner */
+    .conversion-banner {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.14), rgba(245, 158, 11, 0.11));
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .conversion-banner h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .conversion-banner p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 560px;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--whatsapp);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .floating-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(37, 211, 102, 0.45);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .modal h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-chord-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0 4px;
+    }
+
+    .modal-chord-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-text);
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 26px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .footer-copy {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .brand-subtitle { display: none; }
+      .search-row { grid-template-columns: 1fr; }
+      .hide-mobile { display: none; }
+      .song-toolbar {
+        top: calc(var(--header-height) + 4px);
+        padding: 8px 10px;
+      }
+      .floating-whatsapp span {
+        display: none;
+      }
+      .floating-whatsapp {
+        padding: 14px;
+        right: 16px;
+        bottom: 16px;
+      }
+      .sheet-card {
+        padding: 18px 14px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .site-header, .song-topbar, .song-toolbar, .video-card,
+      .conversion-banner, .floating-whatsapp, footer, .home-view {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .song-view { display: block !important; padding-top: 0; }
+      .song-header-card, .diagrams-card, .sheet-card, .meta-box, .strumming-box, .chord-diagram {
+        background: #fff !important;
+        border-color: #cbd5e1 !important;
+        color: #000 !important;
+        box-shadow: none !important;
+      }
+      .token-chord, .chord-diagram-name, .sheet-section-title, .strumming-label {
+        color: #000 !important;
+        background: #f1f5f9 !important;
+      }
+      .token-lyric { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="Go to home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11.9 12.1a3 3 0 1 0-4.2 4.2"></path>
+            <path d="m14.8 9.2 4.9-4.9"></path>
+            <path d="m18.3 2.9 2.8 2.8"></path>
+            <path d="M15.6 5.6 18.4 8.4"></path>
+            <path d="M9.6 6.4C6.5 5.4 3 7.6 3 11.4c0 2.6 1.5 5 3.6 6.6C8.2 19.3 10.6 21 13.3 21c3.7 0 5.9-3.6 4.9-6.6"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title" id="brandTitle">Learn Guitar with Abhishek</div>
+          <div class="brand-subtitle" id="brandSubtitle">Authentic Chords &bull; Strumming &bull; Guitar Classes</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn" id="requestSongHeaderBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span class="hide-mobile">Request Song</span>
+        </button>
+        <button class="btn btn-icon" id="themeToggleBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section class="home-view" id="homeView">
+      <div class="hero">
+        <div class="hero-badge">Free Authentic Chord Sheets</div>
+        <h1>Play Songs Right with Verified Guitar Chords</h1>
+        <p id="heroDesc">Accurate chord progressions, live key transpose, auto-scroll, and interactive fretboard diagrams crafted for guitar learners.</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-wrap">
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search songs, artists, keys (e.g., G, Am, Bollywood)..." autocomplete="off" />
+            <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+          </div>
+
+          <select id="difficultyFilter" class="difficulty-select" aria-label="Filter by difficulty">
+            <option value="All">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div class="filter-pills">
+          <div class="pills-group" id="categoryPills"></div>
+          <div class="results-count" id="resultsCount"></div>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="song-grid" id="songGrid"></div>
+
+      <!-- Home CTA -->
+      <div class="home-cta">
+        <div>
+          <h2>Want to Master Guitar Faster?</h2>
+          <p>Struggling with barre chords, rhythm, or singing along while playing? Book a free 1-on-1 demo class directly on WhatsApp and get a personalized learning roadmap.</p>
+        </div>
+        <a id="homeCtaWhatsapp" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/>
+          </svg>
+          Book Free Demo Class
+        </a>
+      </div>
+    </section>
+
+    <!-- SONG VIEW -->
+    <section class="song-view" id="songView">
+      <div class="song-topbar">
+        <button class="btn" id="backToSongsBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          All Songs
+        </button>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="shareSongBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            Share
+          </button>
+          <button class="btn" id="printSongBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print
+          </button>
+        </div>
+      </div>
+
+      <!-- Song Header -->
+      <div class="song-header-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px;">
+          <span class="badge" id="songCategoryBadge">Category</span>
+          <span class="badge" id="songDifficultyBadge">Difficulty</span>
+        </div>
+        <h2 class="song-title" id="songTitle">Song Title</h2>
+        <div class="song-artist" id="songArtist">Artist</div>
+
+        <div class="song-meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Key</div>
+            <div class="meta-value" id="metaKey">-</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Capo</div>
+            <div class="meta-value" id="metaCapo">-</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Tempo</div>
+            <div class="meta-value" id="metaTempo">-</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Time Sig</div>
+            <div class="meta-value" id="metaTimeSig">4/4</div>
+          </div>
+        </div>
+
+        <div class="strumming-box" id="strummingBox">
+          <div>
+            <div class="strumming-label">Strumming Pattern</div>
+            <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;" id="strummingText">D - D U - U D U</div>
+          </div>
+          <div class="strumming-pattern" id="strummingSteps"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Toolbar -->
+      <div class="song-toolbar">
+        <div class="tool-group">
+          <span class="tool-label">Transpose</span>
+          <button class="tool-btn" id="transposeDownBtn" type="button" title="Transpose down 1 semitone">&minus;1</button>
+          <span class="transpose-readout" id="transposeReadout">0</span>
+          <button class="tool-btn" id="transposeUpBtn" type="button" title="Transpose up 1 semitone">+1</button>
+          <button class="tool-btn" id="transposeResetBtn" type="button" title="Reset key">Reset</button>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-btn" id="autoScrollBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" id="autoScrollIcon">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="autoScrollLabel">Auto-Scroll</span>
+          </button>
+          <div class="scroll-speed-wrap">
+            <span class="tool-label">Speed</span>
+            <input type="range" id="scrollSpeedInput" min="1" max="10" value="3" aria-label="Auto-scroll speed" />
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <span class="tool-label">Size</span>
+          <button class="tool-btn" id="fontDownBtn" type="button" title="Decrease font size">A&minus;</button>
+          <button class="tool-btn" id="fontUpBtn" type="button" title="Increase font size">A+</button>
+          <button class="tool-btn active" id="toggleDiagramsBtn" type="button">Diagrams</button>
+        </div>
+      </div>
+
+      <!-- Diagrams -->
+      <div class="diagrams-card" id="diagramsCard">
+        <div class="section-heading">
+          <h3>Chords Used</h3>
+          <span>Click any chord to enlarge</span>
+        </div>
+        <div class="diagrams-row" id="diagramsRow"></div>
+      </div>
+
+      <!-- Chord Sheet -->
+      <div class="sheet-card">
+        <div class="song-notes" id="songNotes" style="display:none;"></div>
+        <div id="chordSheetBody"></div>
+      </div>
+
+      <!-- Video Tutorial -->
+      <div class="video-card" id="videoCard">
+        <div class="section-heading">
+          <h3>Video Tutorial</h3>
+          <span>Learn the rhythm &amp; chord transitions</span>
+        </div>
+        <div id="videoContent"></div>
+      </div>
+
+      <!-- Per-Song Conversion Banner -->
+      <div class="conversion-banner">
+        <div>
+          <h3 id="conversionHeading">Want to Learn This Song Properly?</h3>
+          <p>Get step-by-step guidance on strumming, clean chord changes, and timing directly from Abhishek. Book a Free Demo Class today.</p>
+        </div>
+        <a id="songWhatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/>
+          </svg>
+          Book Free Demo Class
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand" id="footerBrand">Learn Guitar with Abhishek</div>
+        <div class="footer-copy">&copy; <span id="footerYear"></span> All rights reserved. Built for guitar learners everywhere.</div>
+      </div>
+      <div class="social-links" id="socialLinks"></div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWhatsappBtn" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Book Free Demo Class on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/>
+    </svg>
+    <span>Free Demo Class</span>
+  </a>
+
+  <!-- Chord Modal -->
+  <div class="modal-backdrop" id="chordModal" role="dialog" aria-modal="true" aria-labelledby="modalChordName">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeChordModal" aria-label="Close modal">&times;</button>
+      <div class="modal-chord-wrap">
+        <div class="modal-chord-name" id="modalChordName">G</div>
+        <div id="modalChordSvg"></div>
+        <p id="modalChordHint" style="margin-top:10px; margin-bottom:0; text-align:center;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Song Modal -->
+  <div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeRequestModal" aria-label="Close modal">&times;</button>
+      <h3 id="requestModalTitle">Request a Song</h3>
+      <p>Can't find the song you want to learn? Send a request directly on WhatsApp and Abhishek will add authentic chords soon.</p>
+      <form id="requestSongForm">
+        <div class="form-group">
+          <label for="reqSongName">Song Name *</label>
+          <input type="text" id="reqSongName" placeholder="e.g., Tum Hi Ho" required />
+        </div>
+        <div class="form-group">
+          <label for="reqArtistName">Artist / Movie (Optional)</label>
+          <input type="text" id="reqArtistName" placeholder="e.g., Arijit Singh" />
+        </div>
+        <div class="form-group">
+          <label for="reqNotes">Any Note (Optional)</label>
+          <textarea id="reqNotes" rows="2" placeholder="Easy version, capo preferred, strumming pattern..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp" style="width:100%; padding:11px;">Send Request on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. WEBSITE SETTINGS — EDIT YOUR DETAILS HERE
+       ========================================================================= */
+    const CONFIG = {
+      siteName: "Learn Guitar with Abhishek",
+      subtitle: "Authentic Chords \u2022 Strumming \u2022 Guitar Classes",
+      instructorName: "Abhishek",
+
+      // Replace with your 10-digit Indian mobile number prefixed with 91 (no + or spaces)
+      whatsappNumber: "918348718019",
+      whatsappDefaultMessage: "Hi Abhishek! I visited Learn Guitar with Abhishek and would like to book a Free Demo Class.",
+
+      // Add your real links below (leave "" to hide a button or use the built-in WhatsApp request form)
+      youtubeUrl: "https://www.youtube.com/",
+      instagramUrl: "https://www.instagram.com/",
+      songRequestUrl: "" // Optional Google Form URL. Leave empty to use the built-in WhatsApp Song Request modal.
+    };
+
+    /* =========================================================================
+       2. SONGS LIBRARY — ADD NEW SONGS HERE
+       Format tip:
+         - Wrap section names in curly braces:  "{Chorus}"
+         - Put chords in square brackets right before the syllable: "[G]A-mazing [C]grace"
+         - For chord-only progression lines, just write chords separated by spaces: "[C] [G] [Am] [F]"
+         - Prefix tips/cues with "// ": "// Play softly with thumb downstrokes"
+       ========================================================================= */
+    const SONGS = [
+      {
+        id: "amazing-grace",
+        title: "Amazing Grace",
+        artist: "Traditional Hymn (Public Domain)",
+        category: "English",
+        difficulty: "Beginner",
+        key: "G",
+        capo: "No Capo",
+        tempo: "72 BPM",
+        timeSig: "3/4",
+        strumming: "D - D - D  (or D - D U)",
+        youtubeId: "", // Put just the YouTube video ID (e.g., "dQw4w9WgXcQ")
+        notes: "Count smoothly in 3/4 waltz time (1 - 2 - 3). Keep your wrist relaxed and emphasize beat 1 on each bar.",
+        sheet: `
+{Intro}
+[G] [C] [G] [D7] [G]
+
+{Verse 1}
+A-[G]mazing grace, how [C]sweet the [G]sound
+That saved a wretch like [D7]me
+I [G]once was lost, but [C]now am [G]found
+Was blind, but [D7]now I [G]see
+
+{Verse 2}
+'Twas [G]grace that taught my [C]heart to [G]fear
+And grace my fears re-[D7]lieved
+How [G]precious did that [C]grace ap-[G]pear
+The hour I [D7]first be-[G]lieved
+
+{Verse 3}
+Through [G]many dangers, [C]toils and [G]snares
+I have already [D7]come
+'Tis [G]grace hath brought me [C]safe thus [G]far
+And grace will [D7]lead me [G]home
+
+{Outro}
+[G] [C] [G] [D7] [G]
+`
+      },
+      {
+        id: "greensleeves-folk",
+        title: "Greensleeves",
+        artist: "Traditional Folk Ballad (Public Domain)",
+        category: "English",
+        difficulty: "Intermediate",
+        key: "Am",
+        capo: "No Capo",
+        tempo: "96 BPM",
+        timeSig: "6/8",
+        strumming: "D - U D - U",
+        youtubeId: "",
+        notes: "Feel this in two swaying pulses per bar (1-2-3, 4-5-6). Practice switching cleanly between G and Em, and C to E7.",
+        sheet: `
+{Intro}
+[Am] [G] [F] [E7] [Am]
+
+{Verse 1}
+A-[Am]las, my [C]love, you [G]do me [Em]wrong
+To [Am]cast me off dis-[E7]courteously
+For [Am]I have [C]loved you [G]so [Em]long
+De-[Am]lighting in your [E7]compa-[Am]ny
+
+{Chorus}
+[C]Greensleeves was [G]all my [Em]joy
+[Am]Greensleeves was my de-[E7]light
+[C]Greensleeves was my [G]heart of [Em]gold
+And [Am]who but my [E7]lady [Am]Greensleeves
+
+{Outro}
+[Am] [E7] [Am]
+`
+      },
+      {
+        id: "bollywood-acoustic-ballad-template",
+        title: "Romantic Bollywood Ballad (Progression Guide)",
+        artist: "Practice Blueprint — Replace With Your Song",
+        category: "Bollywood",
+        difficulty: "Beginner",
+        key: "G",
+        capo: "Capo 2 (Optional)",
+        tempo: "84 BPM",
+        timeSig: "4/4",
+        strumming: "D - D U - U D U",
+        youtubeId: "",
+        notes: "The G – Em – C – D (I – vi – IV – V) loop powers dozens of classic Bollywood acoustic songs. Duplicate this entry in SONGS to publish full song lessons.",
+        sheet: `
+{Intro}
+// Let each chord ring once cleanly before starting the groove
+[G] [Em] [C] [D]
+
+{Verse Progression (2x)}
+// 1 bar per chord — switch strictly on beat 1
+[G] [Em] [C] [D]
+[G] [Em] [C] [Dsus4] [D]
+
+{Pre-Chorus Lift}
+[Am] [C] [G] [D]
+[Am] [C] [D]
+
+{Chorus Hook}
+[G] [D/F#] [Em] [C]
+[G] [D/F#] [C] [D]
+
+{Bridge / Interlude}
+[Em] [C] [G] [D]
+[C] [Am] [D]
+
+{Outro}
+[G] [Cadd9] [G]
+`
+      },
+      {
+        id: "bollywood-minor-heartbreak-template",
+        title: "Emotional Minor Ballad (Progression Guide)",
+        artist: "Practice Blueprint — Replace With Your Song",
+        category: "Bollywood",
+        difficulty: "Intermediate",
+        key: "Am",
+        capo: "No Capo",
+        tempo: "76 BPM",
+        timeSig: "4/4",
+        strumming: "D - D U - U D -",
+        youtubeId: "",
+        notes: "Use this vi – IV – I – V progression (Am – F – C – G) to drill clean F barre chord transitions. Try fingerpicking (T-3-2-1-2-3) on Verse 1.",
+        sheet: `
+{Intro}
+[Am] [F] [C] [G]
+
+{Verse Progression}
+// Play gently with thumb or light pick attack
+[Am] [F] [C] [G]
+[Am] [Dm] [G] [E7]
+
+{Chorus}
+// Full open strumming for dynamic contrast
+[Am] [F] [C] [G]
+[Dm] [Am] [E7] [Am]
+
+{Bridge}
+[F] [G] [Em] [Am]
+[Dm] [F] [E7]
+
+{Outro}
+[Am] [Fmaj7] [Am]
+`
+      },
+      {
+        id: "bengali-acoustic-classic-template",
+        title: "Modern Bengali Acoustic Loop (Progression Guide)",
+        artist: "Practice Blueprint — Replace With Your Song",
+        category: "Bengali",
+        difficulty: "Beginner",
+        key: "C",
+        capo: "No Capo",
+        tempo: "88 BPM",
+        timeSig: "4/4",
+        strumming: "D - U X U - U X",
+        youtubeId: "",
+        notes: "A foundational Bengali acoustic rhythm blueprint combining crisp palm-muted chucks (X) with open Cadd9 and Fmaj7 voicings for a warm campfire tone.",
+        sheet: `
+{Intro}
+[C] [Am] [Fmaj7] [G]
+
+{Verse Progression}
+[C] [G/B] [Am] [G]
+[F] [C] [Dm] [G]
+
+{Chorus}
+[C] [Em] [F] [G]
+[Am] [F] [G] [C]
+
+{Interlude}
+[F] [G] [Em] [Am]
+[Dm] [G] [C]
+
+{Outro}
+[Cadd9] [Fmaj7] [C]
+`
+      },
+      {
+        id: "indie-pop-barre-workout",
+        title: "Indie Pop Groove (Barre & Voicing Guide)",
+        artist: "Practice Blueprint — Replace With Your Song",
+        category: "Indie",
+        difficulty: "Advanced",
+        key: "D",
+        capo: "No Capo",
+        tempo: "108 BPM",
+        timeSig: "4/4",
+        strumming: "D - D U X U D U",
+        youtubeId: "",
+        notes: "Great right-hand groove exercise! Focus on snappy muted strums (X) on beats 2 and 4 while transitioning smoothly into Bm7 and F#m7.",
+        sheet: `
+{Intro}
+[Dmaj7] [Bm7] [Em7] [A7]
+
+{Verse Progression}
+[D] [F#m7] [Bm7] [Gmaj7]
+[D] [A/C#] [Bm] [G]
+
+{Pre-Chorus}
+[Em7] [F#m7] [Gmaj7] [Asus4] [A7]
+
+{Chorus}
+[D] [Bm] [G] [A]
+[F#m] [Bm] [Em7] [A7]
+
+{Outro}
+[Dmaj7] [Gmaj7] [Dmaj7]
+`
+      }
+    ];
+
+    /* =========================================================================
+       3. CHORD ENGINE — TRANSPOSE & ACCURATE SVG FRETBOARD DIAGRAMS
+       ========================================================================= */
+    const NOTES_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const NOTES_FLAT  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+    const NOTE_TO_INDEX = {
+      "C":0, "C#":1, "Db":1, "D":2, "D#":3, "Eb":3, "E":4, "Fb":4,
+      "E#":5, "F":5, "F#":6, "Gb":6, "G":7, "G#":8, "Ab":8,
+      "A":9, "A#":10, "Bb":10, "B":11, "Cb":11, "B#":0
+    };
+
+    // Standard tuning open positions: [E, A, D, G, B, e] (-1 = muted, 0 = open)
+    const CHORD_DB = {
+      // Major
+      "C":    [-1,3,2,0,1,0], "C#": [-1,4,6,6,6,4], "Db": [-1,4,6,6,6,4],
+      "D":    [-1,-1,0,2,3,2],"D#": [-1,6,8,8,8,6], "Eb": [-1,6,8,8,8,6],
+      "E":    [0,2,2,1,0,0],  "F":  [1,3,3,2,1,1],
+      "F#":   [2,4,4,3,2,2],  "Gb": [2,4,4,3,2,2],
+      "G":    [3,2,0,0,0,3],  "G#": [4,6,6,5,4,4],  "Ab": [4,6,6,5,4,4],
+      "A":    [-1,0,2,2,2,0], "A#": [-1,1,3,3,3,1], "Bb": [-1,1,3,3,3,1],
+      "B":    [-1,2,4,4,4,2],
+      // Minor
+      "Cm":   [-1,3,5,5,4,3], "C#m":[-1,4,6,6,5,4], "Dbm":[-1,4,6,6,5,4],
+      "Dm":   [-1,-1,0,2,3,1],"D#m":[-1,6,8,8,7,6], "Ebm":[-1,6,8,8,7,6],
+      "Em":   [0,2,2,0,0,0],  "Fm": [1,3,3,1,1,1],
+      "F#m":  [2,4,4,2,2,2],  "Gbm":[2,4,4,2,2,2],
+      "Gm":   [3,5,5,3,3,3],  "G#m":[4,6,6,4,4,4],  "Abm":[4,6,6,4,4,4],
+      "Am":   [-1,0,2,2,1,0], "A#m":[-1,1,3,3,2,1], "Bbm":[-1,1,3,3,2,1],
+      "Bm":   [-1,2,4,4,3,2],
+      // Dominant 7
+      "C7":   [-1,3,2,3,1,0], "D7": [-1,-1,0,2,1,2],"E7": [0,2,0,1,0,0],
+      "F7":   [1,3,1,2,1,1],  "G7": [3,2,0,0,0,1],  "A7": [-1,0,2,0,2,0],
+      "B7":   [-1,2,1,2,0,2],
+      // Minor 7
+      "Am7":  [-1,0,2,0,1,0], "Bm7":[-1,2,4,2,3,2], "Cm7":[-1,3,5,3,4,3],
+      "C#m7": [-1,4,6,4,5,4], "Dm7":[-1,-1,0,2,1,1],"Em7":[0,2,2,0,3,0],
+      "Fm7":  [1,3,1,1,1,1],  "F#m7":[2,4,2,2,2,2],"Gm7":[3,5,3,3,3,3],
+      // Major 7
+      "Cmaj7":[-1,3,2,0,0,0], "Dmaj7":[-1,-1,0,2,2,2],"Emaj7":[0,2,1,1,0,0],
+      "Fmaj7":[-1,-1,3,2,1,0],"Gmaj7":[3,2,0,0,0,2],  "Amaj7":[-1,0,2,1,2,0],
+      "Bmaj7":[-1,2,4,3,4,2],
+      // Sus / Add9 / Dim
+      "Asus2":[-1,0,2,2,0,0], "Asus4":[-1,0,2,2,3,0],
+      "Dsus2":[-1,-1,0,2,3,0],"Dsus4":[-1,-1,0,2,3,3],
+      "Esus4":[0,2,2,2,0,0],  "Gsus4":[3,2,0,0,1,3],  "Csus4":[-1,3,3,0,1,1],
+      "Cadd9":[-1,3,2,0,3,0], "Dadd9":[-1,-1,0,2,3,0],"Eadd9":[0,2,2,1,0,2],
+      "Gadd9":[3,0,0,0,0,3],  "Bdim": [-1,2,3,4,3,-1],"F#dim":[2,-1,4,2,1,-1],
+      // Common Slash Chords
+      "G/B":  [-1,2,0,0,3,3], "D/F#": [2,0,0,2,3,2],  "C/G": [3,3,2,0,1,0],
+      "C/B":  [-1,2,2,0,1,0], "Am/G": [3,0,2,2,1,0],  "Am/F#":[2,0,2,2,1,0],
+      "A/C#": [-1,4,2,2,2,0], "Em/D": [-1,-1,0,4,5,3]
+    };
+
+    const FLAT_KEYS = new Set(["F", "Bb", "Eb", "Ab", "Db", "Gb", "Dm", "Gm", "Cm", "Fm", "Bbm", "Ebm"]);
+
+    function transposeNote(note, semitones, preferFlat) {
+      const idx = NOTE_TO_INDEX[note];
+      if (idx === undefined) return note;
+      const next = (idx + semitones % 12 + 12) % 12;
+      return preferFlat ? NOTES_FLAT[next] : NOTES_SHARP[next];
+    }
+
+    function shouldPreferFlat(baseKey, semitones) {
+      const m = baseKey.match(/^([A-G][#b]?)(m?)$/);
+      if (!m) return false;
+      const newRootSharp = transposeNote(m[1], semitones, false);
+      const newRootFlat = transposeNote(m[1], semitones, true);
+      if (FLAT_KEYS.has(newRootFlat + m[2])) return true;
+      if (m[1].includes("b") && !newRootSharp.includes("E") && newRootFlat.includes("b")) return true;
+      return false;
+    }
+
+    function transposeChord(chord, semitones, preferFlat) {
+      if (semitones === 0) return chord;
+      const parts = chord.split("/");
+      return parts.map(part => {
+        const m = part.match(/^([A-G][#b]?)(.*)$/);
+        if (!m) return part;
+        return transposeNote(m[1], semitones, preferFlat) + m[2];
+      }).join("/");
+    }
+
+    function getChordFrets(chordName) {
+      if (CHORD_DB[chordName]) return CHORD_DB[chordName];
+      // Try enharmonic alias
+      const baseOnly = chordName.split("/")[0];
+      if (CHORD_DB[baseOnly]) return CHORD_DB[baseOnly];
+
+      const m = baseOnly.match(/^([A-G][#b]?)(.*)$/);
+      if (!m) return null;
+      const rootIdx = NOTE_TO_INDEX[m[1]];
+      if (rootIdx === undefined) return null;
+      const quality = m[2];
+
+      // Movable E-shape and A-shape generator
+      const eFret = (rootIdx - 4 + 12) % 12 || 12;
+      const aFret = (rootIdx - 9 + 12) % 12 || 12;
+
+      const eShapes = {
+        "":     [eFret, eFret+2, eFret+2, eFret+1, eFret, eFret],
+        "m":    [eFret, eFret+2, eFret+2, eFret,   eFret, eFret],
+        "7":    [eFret, eFret+2, eFret,   eFret+1, eFret, eFret],
+        "m7":   [eFret, eFret+2, eFret,   eFret,   eFret, eFret],
+        "maj7": [eFret, eFret+2, eFret+1, eFret+1, eFret, eFret],
+        "sus4": [eFret, eFret+2, eFret+2, eFret+2, eFret, eFret],
+        "5":    [eFret, eFret+2, eFret+2, -1, -1, -1]
+      };
+
+      const aShapes = {
+        "":     [-1, aFret, aFret+2, aFret+2, aFret+2, aFret],
+        "m":    [-1, aFret, aFret+2, aFret+2, aFret+1, aFret],
+        "7":    [-1, aFret, aFret+2, aFret,   aFret+2, aFret],
+        "m7":   [-1, aFret, aFret+2, aFret,   aFret+1, aFret],
+        "maj7": [-1, aFret, aFret+2, aFret+1, aFret+2, aFret],
+        "sus2": [-1, aFret, aFret+2, aFret+2, aFret,   aFret],
+        "sus4": [-1, aFret, aFret+2, aFret+2, aFret+3, aFret],
+        "dim":  [-1, aFret, aFret+1, aFret+2, aFret+1, -1],
+        "5":    [-1, aFret, aFret+2, aFret+2, -1, -1]
+      };
+
+      if (eShapes[quality] && aShapes[quality]) {
+        return eFret <= aFret ? eShapes[quality] : aShapes[quality];
+      }
+      if (aShapes[quality]) return aShapes[quality];
+      if (eShapes[quality]) return eShapes[quality];
+
+      // Graceful fallback for exotic extensions (add9 -> major, etc.)
+      if (quality.includes("m7") || quality.includes("min7")) return getChordFrets(m[1] + "m7");
+      if (quality.includes("maj7")) return getChordFrets(m[1] + "maj7");
+      if (quality.startsWith("m")) return getChordFrets(m[1] + "m");
+      return getChordFrets(m[1]);
+    }
+
+    function renderChordSVG(chordName, large = false) {
+      const frets = getChordFrets(chordName);
+      if (!frets) {
+        return `<div style="font-size:11px; color:var(--text-soft); padding:26px 4px;">Diagram unavailable</div>`;
+      }
+
+      const w = large ? 190 : 84;
+      const h = large ? 220 : 98;
+      const padL = large ? 32 : 14;
+      const padR = large ? 16 : 8;
+      const padT = large ? 34 : 16;
+      const padB = large ? 24 : 12;
+      const numFrets = 4;
+      const strGap = (w - padL - padR) / 5;
+      const fretGap = (h - padT - padB) / numFrets;
+
+      const pressed = frets.filter(f => f > 0);
+      const minFret = pressed.length ? Math.min(...pressed) : 1;
+      const maxFret = pressed.length ? Math.max(...pressed) : 1;
+      const baseFret = maxFret <= 4 ? 1 : minFret;
+
+      let svg = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${chordName} guitar chord diagram">`;
+
+      // Base fret label
+      if (baseFret > 1) {
+        svg += `<text x="${padL - (large ? 22 : 11)}" y="${padT + fretGap * 0.65}" fill="currentColor" font-size="${large ? 13 : 9}" font-weight="700" font-family="JetBrains Mono, monospace">${baseFret}fr</text>`;
+      }
+
+      // Top nut or regular line
+      svg += `<line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-width="${baseFret === 1 ? (large ? 5 : 3) : 1.2}" opacity="${baseFret === 1 ? 0.9 : 0.45}"/>`;
+
+      // Fret lines
+      for (let i = 1; i <= numFrets; i++) {
+        const y = padT + i * fretGap;
+        svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="currentColor" stroke-width="1" opacity="0.32"/>`;
+      }
+
+      // String lines & string names
+      const strNames = ["E", "A", "D", "G", "B", "e"];
+      for (let s = 0; s < 6; s++) {
+        const x = padL + s * strGap;
+        const sw = 1.6 - s * 0.14;
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="currentColor" stroke-width="${sw}" opacity="0.45"/>`;
+        if (large) {
+          svg += `<text x="${x}" y="${h - 6}" text-anchor="middle" fill="var(--text-soft)" font-size="11" font-family="JetBrains Mono, monospace">${strNames[s]}</text>`;
+        }
+      }
+
+      // Barre detection (3+ strings sharing minFret when baseFret >= 1)
+      const countAtMin = pressed.filter(f => f === minFret).length;
+      if (countAtMin >= 3 && !frets.includes(0)) {
+        const firstIdx = frets.indexOf(minFret);
+        const lastIdx = frets.lastIndexOf(minFret);
+        const rel = minFret - baseFret + 1;
+        if (rel >= 1 && rel <= numFrets && lastIdx - firstIdx >= 2) {
+          const y = padT + (rel - 0.5) * fretGap;
+          const x1 = padL + firstIdx * strGap;
+          const x2 = padL + lastIdx * strGap;
+          const r = large ? 9 : 4.5;
+          svg += `<rect x="${x1 - r}" y="${y - r}" width="${(x2 - x1) + r * 2}" height="${r * 2}" rx="${r}" fill="var(--accent)"/>`;
+        }
+      }
+
+      // Dots, X, and O markers
+      const dotR = large ? 10 : 4.8;
+      for (let s = 0; s < 6; s++) {
+        const f = frets[s];
+        const x = padL + s * strGap;
+        if (f === -1) {
+          svg += `<text x="${x}" y="${padT - (large ? 10 : 4)}" text-anchor="middle" fill="var(--text-soft)" font-size="${large ? 14 : 9}" font-weight="700">&times;</text>`;
+        } else if (f === 0) {
+          svg += `<circle cx="${x}" cy="${padT - (large ? 14 : 7)}" r="${large ? 5 : 2.6}" fill="none" stroke="currentColor" stroke-width="${large ? 2 : 1.3}" opacity="0.8"/>`;
+        } else {
+          const rel = f - baseFret + 1;
+          if (rel >= 1 && rel <= numFrets) {
+            const y = padT + (rel - 0.5) * fretGap;
+            svg += `<circle cx="${x}" cy="${y}" r="${dotR}" fill="var(--accent)"/>`;
+            if (large) {
+              svg += `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="#0b0e13" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">${f}</text>`;
+            }
+          }
+        }
+      }
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    /* =========================================================================
+       4. APP STATE & HELPERS
+       ========================================================================= */
+    const state = {
+      category: "All",
+      difficulty: "All",
+      search: "",
+      activeSongId: null,
+      transpose: 0,
+      fontSize: 16,
+      showDiagrams: true,
+      autoScrolling: false,
+      scrollSpeed: 3,
+      scrollAccumulator: 0,
+      scrollFrameId: null
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function buildWhatsappUrl(message) {
+      const cleanNum = CONFIG.whatsappNumber.replace(/[^\d]/g, "");
+      return `https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = $("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function extractUniqueChords(sheet, semitones = 0, preferFlat = false) {
+      const found = [];
+      const seen = new Set();
+      const regex = /\[([^\]]+)\]/g;
+      let match;
+      while ((match = regex.exec(sheet)) !== null) {
+        const transposed = transposeChord(match[1].trim(), semitones, preferFlat);
+        if (!seen.has(transposed)) {
+          seen.add(transposed);
+          found.push(transposed);
+        }
+      }
+      return found;
+    }
+
+    /* =========================================================================
+       5. INITIALIZE BRANDING, THEME & SOCIAL LINKS
+       ========================================================================= */
+    function initConfig() {
+      document.title = `${CONFIG.siteName} | Authentic Guitar Chords`;
+      $("brandTitle").textContent = CONFIG.siteName;
+      $("brandSubtitle").textContent = CONFIG.subtitle;
+      $("footerBrand").textContent = CONFIG.siteName;
+      $("footerYear").textContent = new Date().getFullYear();
+
+      const waUrl = buildWhatsappUrl(CONFIG.whatsappDefaultMessage);
+      $("homeCtaWhatsapp").href = waUrl;
+      $("floatingWhatsappBtn").href = waUrl;
+
+      const socialLinks = $("socialLinks");
+      const links = [];
+      if (CONFIG.youtubeUrl) {
+        links.push(`<a class="social-btn" href="${escapeHtml(CONFIG.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube</a>`);
+      }
+      if (CONFIG.instagramUrl) {
+        links.push(`<a class="social-btn" href="${escapeHtml(CONFIG.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>`);
+      }
+      links.push(`<a class="social-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`);
+      socialLinks.innerHTML = links.join("");
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("lgwa_theme", theme);
+      $("themeIconSun").style.display = theme === "dark" ? "block" : "none";
+      $("themeIconMoon").style.display = theme === "light" ? "block" : "none";
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("lgwa_theme") || "dark";
+      applyTheme(saved);
+      $("themeToggleBtn").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+    }
+
+    /* =========================================================================
+       6. HOME VIEW — CATEGORIES, SEARCH & SONG GRID
+       ========================================================================= */
+    function renderCategoryPills() {
+      const cats = ["All", "Bollywood", "Bengali", "Indie", "English"];
+      // Include any custom category added later in SONGS
+      SONGS.forEach(s => {
+        if (s.category && !cats.includes(s.category)) cats.push(s.category);
+      });
+
+      $("categoryPills").innerHTML = cats.map(cat =>
+        `<button type="button" class="pill ${state.category === cat ? "active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+      ).join("");
+
+      $("categoryPills").querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategoryPills();
+          renderSongGrid();
+        });
+      });
+    }
+
+    function getFilteredSongs() {
+      const q = state.search.trim().toLowerCase();
+      return SONGS.filter(song => {
+        if (state.category !== "All" && song.category !== state.category) return false;
+        if (state.difficulty !== "All" && song.difficulty !== state.difficulty) return false;
+        if (!q) return true;
+        return [song.title, song.artist, song.category, song.difficulty, song.key, song.notes || ""]
+          .some(val => val.toLowerCase().includes(q));
+      });
+    }
+
+    function renderSongGrid() {
+      const filtered = getFilteredSongs();
+      $("resultsCount").textContent = `${filtered.length} ${filtered.length === 1 ? "song" : "songs"} found`;
+
+      if (filtered.length === 0) {
+        $("songGrid").innerHTML = `
+          <div class="empty-state">
+            <h3>No songs matched your search</h3>
+            <p>Try another keyword, clear your filters, or request this song from ${escapeHtml(CONFIG.instructorName)}.</p>
+            <button type="button" class="btn btn-primary" id="emptyRequestBtn">Request This Song</button>
+          </div>
+        `;
+        $("emptyRequestBtn").addEventListener("click", openRequestModal);
+        return;
+      }
+
+      $("songGrid").innerHTML = filtered.map(song => {
+        const diffClass = `badge-${song.difficulty.toLowerCase()}`;
+        const chords = extractUniqueChords(song.sheet).slice(0, 6).join(" \u2022 ");
+        return `
+          <article class="song-card" data-song-id="${escapeHtml(song.id)}" tabindex="0" role="button">
+            <div class="song-card-top">
+              <div>
+                <div class="song-card-title">${escapeHtml(song.title)}</div>
+                <div class="song-card-artist">${escapeHtml(song.artist)}</div>
+              </div>
+              <span class="key-chip">${escapeHtml(song.key)}</span>
+            </div>
+            <div class="song-card-badges">
+              <span class="badge">${escapeHtml(song.category)}</span>
+              <span class="badge ${diffClass}">${escapeHtml(song.difficulty)}</span>
+              <span class="badge">${escapeHtml(song.capo)}</span>
+            </div>
+            <div class="song-card-chords">${escapeHtml(chords)}</div>
+          </article>
+        `;
+      }).join("");
+
+      $("songGrid").querySelectorAll(".song-card").forEach(card => {
+        const open = () => openSong(card.dataset.songId);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
+    }
+
+    /* =========================================================================
+       7. SONG VIEW — SHEET PARSER, TRANSPOSE, DIAGRAMS & AUTO-SCROLL
+       ========================================================================= */
+    function renderStrummingSteps(patternText) {
+      $("strummingText").textContent = patternText || "Free feel";
+      const tokens = (patternText || "").split(/\s+/).filter(Boolean);
+      const html = [];
+      for (const tok of tokens) {
+        if (tok.startsWith("(")) break;
+        if (tok === "-") {
+          html.push(`<span class="strum-step" style="opacity:0.45">&bull;<small>rest</small></span>`);
+        } else if (tok === "D") {
+          html.push(`<span class="strum-step down">&darr;<small>D</small></span>`);
+        } else if (tok === "U") {
+          html.push(`<span class="strum-step up">&uarr;<small>U</small></span>`);
+        } else if (tok === "X" || tok.toLowerCase() === "chuck") {
+          html.push(`<span class="strum-step mute">&times;<small>X</small></span>`);
+        }
+      }
+      $("strummingSteps").innerHTML = html.join("");
+    }
+
+    function renderChordSheet(song) {
+      const preferFlat = shouldPreferFlat(song.key, state.transpose);
+      const lines = song.sheet.replace(/^\n+|\n+$/g, "").split("\n");
+      const html = [];
+
+      for (const rawLine of lines) {
+        const line = rawLine.replace(/\r/g, "");
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          html.push(`<div class="sheet-line empty"></div>`);
+          continue;
+        }
+        if (/^\{.+\}$/.test(trimmed)) {
+          html.push(`<div class="sheet-section-title">${escapeHtml(trimmed.slice(1, -1))}</div>`);
+          continue;
+        }
+        if (trimmed.startsWith("//")) {
+          html.push(`<div class="sheet-line comment">${escapeHtml(trimmed.slice(2).trim())}</div>`);
+          continue;
+        }
+
+        // Parse [Chord]lyric pairs
+        const regex = /\[([^\]]+)\]/g;
+        let lastIndex = 0;
+        let match;
+        const segments = [];
+        let hasLyrics = false;
+
+        while ((match = regex.exec(line)) !== null) {
+          if (match.index > lastIndex) {
+            const leadText = line.slice(lastIndex, match.index);
+            if (leadText.trim()) hasLyrics = true;
+            if (segments.length === 0) {
+              segments.push({ chord: "", lyric: leadText });
+            } else {
+              segments[segments.length - 1].lyric += leadText;
+            }
+          }
+          const transposed = transposeChord(match[1].trim(), state.transpose, preferFlat);
+          segments.push({ chord: transposed, lyric: "" });
+          lastIndex = regex.lastIndex;
+        }
+
+        if (lastIndex < line.length) {
+          const tail = line.slice(lastIndex);
+          if (tail.trim()) hasLyrics = true;
+          if (segments.length === 0) {
+            segments.push({ chord: "", lyric: tail });
+          } else {
+            segments[segments.length - 1].lyric += tail;
+          }
+        }
+
+        const isChordsOnly = !hasLyrics && segments.some(s => s.chord);
+        const segHtml = segments.map(seg => {
+          const chordHtml = seg.chord
+            ? `<span class="token-chord" data-chord="${escapeHtml(seg.chord)}" role="button" tabindex="0">${escapeHtml(seg.chord)}</span>`
+            : `<span class="token-chord empty-chord"> </span>`;
+          const lyricText = seg.lyric === "" && seg.chord && !isChordsOnly ? " " : seg.lyric;
+          return `<span class="token">${chordHtml}<span class="token-lyric">${escapeHtml(lyricText)}</span></span>`;
+        }).join("");
+
+        html.push(`<div class="sheet-line ${isChordsOnly ? "chords-only" : ""}">${segHtml}</div>`);
+      }
+
+      $("chordSheetBody").innerHTML = html.join("");
+
+      $("chordSheetBody").querySelectorAll(".token-chord[data-chord]").forEach(el => {
+        el.addEventListener("click", () => openChordModal(el.dataset.chord));
+      });
+
+      // Render diagrams
+      const uniqueChords = extractUniqueChords(song.sheet, state.transpose, preferFlat);
+      $("diagramsRow").innerHTML = uniqueChords.map(ch => `
+        <div class="chord-diagram" data-chord="${escapeHtml(ch)}" role="button" tabindex="0" title="Click to enlarge ${escapeHtml(ch)}">
+          <div class="chord-diagram-name">${escapeHtml(ch)}</div>
+          ${renderChordSVG(ch, false)}
+        </div>
+      `).join("");
+
+      $("diagramsRow").querySelectorAll(".chord-diagram").forEach(el => {
+        el.addEventListener("click", () => openChordModal(el.dataset.chord));
+      });
+
+      // Update key & transpose indicator
+      const transposedKey = transposeChord(song.key, state.transpose, preferFlat);
+      $("metaKey").textContent = state.transpose === 0 ? song.key : `${transposedKey} (orig ${song.key})`;
+      $("transposeReadout").textContent = state.transpose > 0 ? `+${state.transpose}` : `${state.transpose}`;
+    }
+
+    function openSong(songId, pushHash = true) {
+      const song = SONGS.find(s => s.id === songId);
+      if (!song) return;
+
+      stopAutoScroll();
+      state.activeSongId = song.id;
+      state.transpose = 0;
+
+      $("homeView").classList.add("hidden");
+      $("songView").classList.add("active");
+
+      $("songCategoryBadge").textContent = song.category;
+      const diffBadge = $("songDifficultyBadge");
+      diffBadge.textContent = song.difficulty;
+      diffBadge.className = `badge badge-${song.difficulty.toLowerCase()}`;
+
+      $("songTitle").textContent = song.title;
+      $("songArtist").textContent = song.artist;
+      $("metaCapo").textContent = song.capo || "No Capo";
+      $("metaTempo").textContent = song.tempo || "-";
+      $("metaTimeSig").textContent = song.timeSig || "4/4";
+
+      renderStrummingSteps(song.strumming);
+
+      if (song.notes) {
+        $("songNotes").style.display = "block";
+        $("songNotes").innerHTML = `<strong>Practice Tip:</strong> ${escapeHtml(song.notes)}`;
+      } else {
+        $("songNotes").style.display = "none";
+      }
+
+      renderChordSheet(song);
+
+      // Video embed
+      if (song.youtubeId && song.youtubeId.trim()) {
+        const cleanId = song.youtubeId.trim();
+        $("videoContent").innerHTML = `
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/${encodeURIComponent(cleanId)}" title="${escapeHtml(song.title)} Guitar Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>`;
+      } else {
+        const ytHref = CONFIG.youtubeUrl || "#";
+        $("videoContent").innerHTML = `
+          <div class="video-placeholder">
+            <p>Video tutorial for <strong>${escapeHtml(song.title)}</strong> is coming soon! Add a YouTube video ID in the <code>SONGS</code> array inside <code>index.html</code> to embed it here.</p>
+            ${CONFIG.youtubeUrl ? `<a class="btn" href="${escapeHtml(ytHref)}" target="_blank" rel="noopener noreferrer">Visit YouTube Channel</a>` : ""}
+          </div>`;
+      }
+
+      // Per-song WhatsApp conversion banner
+      $("conversionHeading").textContent = `Struggling with "${song.title}"?`;
+      const songWaMsg = `Hi ${CONFIG.instructorName}! I'm practicing "${song.title}" on your website and would like to book a Free Demo Class to learn the strumming and chords properly.`;
+      $("songWhatsappBtn").href = buildWhatsappUrl(songWaMsg);
+
+      if (pushHash) {
+        history.replaceState(null, "", `#${song.id}`);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopAutoScroll();
+      state.activeSongId = null;
+      $("songView").classList.remove("active");
+      $("homeView").classList.remove("hidden");
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       8. AUTO-SCROLL ENGINE (Smooth Sub-Pixel Scrolling)
+       ========================================================================= */
+    function startAutoScroll() {
+      if (state.autoScrolling) return;
+      state.autoScrolling = true;
+      state.scrollAccumulator = 0;
+      $("autoScrollBtn").classList.add("active");
+      $("autoScrollLabel").textContent = "Pause";
+      $("autoScrollIcon").innerHTML = `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`;
+
+      const step = () => {
+        if (!state.autoScrolling) return;
+        const speedPxPerFrame = 0.25 + (state.scrollSpeed * 0.22);
+        state.scrollAccumulator += speedPxPerFrame;
+        if (state.scrollAccumulator >= 1) {
+          const move = Math.floor(state.scrollAccumulator);
+          state.scrollAccumulator -= move;
+          window.scrollBy(0, move);
+        }
+        const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+        if (atBottom) {
+          stopAutoScroll();
+          showToast("Reached the end of the song");
+          return;
+        }
+        state.scrollFrameId = requestAnimationFrame(step);
+      };
+      state.scrollFrameId = requestAnimationFrame(step);
+    }
+
+    function stopAutoScroll() {
+      state.autoScrolling = false;
+      if (state.scrollFrameId) {
+        cancelAnimationFrame(state.scrollFrameId);
+        state.scrollFrameId = null;
+      }
+      $("autoScrollBtn").classList.remove("active");
+      $("autoScrollLabel").textContent = "Auto-Scroll";
+      $("autoScrollIcon").innerHTML = `<polygon points="5 3 19 12 5 21 5 3"></polygon>`;
+    }
+
+    /* =========================================================================
+       9. MODALS
+       ========================================================================= */
+    function openChordModal(chordName) {
+      $("modalChordName").textContent = chordName;
+      $("modalChordSvg").innerHTML = renderChordSVG(chordName, true);
+      const frets = getChordFrets(chordName);
+      $("modalChordHint").textContent = frets
+        ? "Strings left to right: E A D G B e  (\u00d7 = mute, \u25cb = open)"
+        : "Try looking up this voicing on your fretboard.";
+      $("chordModal").classList.add("open");
+    }
+
+    function openRequestModal() {
+      if (CONFIG.songRequestUrl) {
+        window.open(CONFIG.songRequestUrl, "_blank", "noopener,noreferrer");
+        return;
+      }
+      $("requestModal").classList.add("open");
+      $("reqSongName").focus();
+    }
+
+    /* =========================================================================
+       10. EVENT BINDING & STARTUP
+       ========================================================================= */
+    function bindEvents() {
+      $("brandHomeBtn").addEventListener("click", goHome);
+      $("brandHomeBtn").addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHome(); }
+      });
+      $("backToSongsBtn").addEventListener("click", goHome);
+
+      $("searchInput").addEventListener("input", e => {
+        state.search = e.target.value;
+        $("searchClearBtn").classList.toggle("visible", !!state.search);
+        renderSongGrid();
+      });
+
+      $("searchClearBtn").addEventListener("click", () => {
+        state.search = "";
+        $("searchInput").value = "";
+        $("searchClearBtn").classList.remove("visible");
+        renderSongGrid();
+        $("searchInput").focus();
+      });
+
+      $("difficultyFilter").addEventListener("change", e => {
+        state.difficulty = e.target.value;
+        renderSongGrid();
+      });
+
+      // Transpose
+      $("transposeUpBtn").addEventListener("click", () => {
+        const song = SONGS.find(s => s.id === state.activeSongId);
+        if (!song) return;
+        state.transpose = Math.min(11, state.transpose + 1);
+        renderChordSheet(song);
+      });
+
+      $("transposeDownBtn").addEventListener("click", () => {
+        const song = SONGS.find(s => s.id === state.activeSongId);
+        if (!song) return;
+        state.transpose = Math.max(-11, state.transpose - 1);
+        renderChordSheet(song);
+      });
+
+      $("transposeResetBtn").addEventListener("click", () => {
+        const song = SONGS.find(s => s.id === state.activeSongId);
+        if (!song) return;
+        state.transpose = 0;
+        renderChordSheet(song);
+      });
+
+      // Auto-Scroll
+      $("autoScrollBtn").addEventListener("click", () => {
+        state.autoScrolling ? stopAutoScroll() : startAutoScroll();
+      });
+
+      $("scrollSpeedInput").addEventListener("input", e => {
+        state.scrollSpeed = Number(e.target.value);
+      });
+
+      // Font size
+      $("fontUpBtn").addEventListener("click", () => {
+        state.fontSize = Math.min(26, state.fontSize + 2);
+        document.documentElement.style.setProperty("--chord-font-size", `${state.fontSize}px`);
+        document.documentElement.style.setProperty("--lyric-font-size", `${state.fontSize}px`);
+      });
+
+      $("fontDownBtn").addEventListener("click", () => {
+        state.fontSize = Math.max(12, state.fontSize - 2);
+        document.documentElement.style.setProperty("--chord-font-size", `${state.fontSize}px`);
+        document.documentElement.style.setProperty("--lyric-font-size", `${state.fontSize}px`);
+      });
+
+      // Diagrams toggle
+      $("toggleDiagramsBtn").addEventListener("click", () => {
+        state.showDiagrams = !state.showDiagrams;
+        $("diagramsCard").classList.toggle("hidden", !state.showDiagrams);
+        $("toggleDiagramsBtn").classList.toggle("active", state.showDiagrams);
+      });
+
+      // Share & Print
+      $("shareSongBtn").addEventListener("click", async () => {
+        const url = window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("Song link copied!");
+        } catch {
+          showToast("Copy the link from your browser address bar");
+        }
+      });
+
+      $("printSongBtn").addEventListener("click", () => window.print());
+
+      // Request Song
+      $("requestSongHeaderBtn").addEventListener("click", openRequestModal);
+      $("requestSongForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = $("reqSongName").value.trim();
+        const artist = $("reqArtistName").value.trim();
+        const notes = $("reqNotes").value.trim();
+        const lines = [
+          `Hi ${CONFIG.instructorName}! I'd like to request chords for a song:`,
+          `Song: ${name}`
+        ];
+        if (artist) lines.push(`Artist: ${artist}`);
+        if (notes) lines.push(`Notes: ${notes}`);
+        window.open(buildWhatsappUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
+        $("requestModal").classList.remove("open");
+        $("requestSongForm").reset();
+      });
+
+      // Close modals
+      $("closeChordModal").addEventListener("click", () => $("chordModal").classList.remove("open"));
+      $("chordModal").addEventListener("click", e => {
+        if (e.target === $("chordModal")) $("chordModal").classList.remove("open");
+      });
+
+      $("closeRequestModal").addEventListener("click", () => $("requestModal").classList.remove("open"));
+      $("requestModal").addEventListener("click", e => {
+        if (e.target === $("requestModal")) $("requestModal").classList.remove("open");
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          $("chordModal").classList.remove("open");
+          $("requestModal").classList.remove("open");
+        }
+      });
+
+      // Handle hash links directly
+      window.addEventListener("hashchange", () => {
+        const id = window.location.hash.replace("#", "");
+        if (id && SONGS.some(s => s.id === id)) {
+          openSong(id, false);
+        } else if (!id && state.activeSongId) {
+          goHome();
+        }
+      });
+    }
+
+    // Boot
+    initConfig();
+    initTheme();
+    renderCategoryPills();
+    renderSongGrid();
+    bindEvents();
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && SONGS.some(s => s.id === initialHash)) {
+      openSong(initialHash, false);
+    }
+  </script>
+</body>
+</html>
